@@ -79,6 +79,11 @@ Commit the regenerated `site/docs/` with the Markdown change.
 ```
 
 Then rebuild the docs as above. The script refuses inconsistent inputs (weightings not
-summing to 0, allocations not summing to 100%, and so on). Two known open questions are
-recorded as settings at the bottom of `tokens.yml` (`weighting_list_basis`,
-`periods_per_year_fortnight`); the token figures are due to be revisited.
+summing to 0, allocations not summing to 100%, and so on).
+
+Agreed model: supply 2^28 = 268,435,456 whole tokens; 6.5% investors, 3.5% developers,
+7% network development (2/3/2% of supply in years 1-3), 83% validator rewards issued over
+6 years with weightings +10/+5/0/0/-5/-10% applied to the validator allocation; 3% annual
+inflation from year 7 (subject to confirmation), fortnightly figures use 26 per year.
+All amounts are whole tokens split by largest remainder, so every table reconciles exactly;
+`expected_allocation_tokens` in `tokens.yml` pins the agreed allocation figures.
