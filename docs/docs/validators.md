@@ -2,12 +2,9 @@
 
 ## Testnet Validator Network
 
-The Graphchain testnet is currently operational and available for validators. Validators participate in securing the DAG-network, achiving consensus, and maintaining integrity. We maintain a list of active validators. Tokens are generated periodically for the validation effort.
+The Graphchain testnet is currently operational and available for validators. Validators participate in securing the DAG-network, achieving consensus, and maintaining integrity. We maintain a list of active validators. Tokens are generated periodically for the validation effort.
 
-You can view the **validator list** here: [**Validator List (Testnet)**](http://13.50.162.45/)  
-
-> **Note**:  
-> The explorer is currently served over **HTTP** (not HTTPS). Some browsers may display warnings or errors. *Hosted by Lybell* 
+You can view the **validator list** on the testnet explorer: [**Validator List (Testnet)**](https://testnet.graphchain.org/)  
 
 ---
 
@@ -35,6 +32,6 @@ At a high level:
 
 ## Summary
 
-1. View the **[Validator List](http://13.50.162.45/)**.
-2. Submit a Validator Key request through the **[Validator Key Request Form](https://tally.so/forms/3E86Ol/edit)**.  
+1. View the **[Validator List](https://testnet.graphchain.org/)**.
+2. Submit a Validator Key request through the **[Validator Key Request Form](https://tally.so/r/3E86Ol)**.  
 

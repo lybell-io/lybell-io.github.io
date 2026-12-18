@@ -15,12 +15,13 @@ lybell-io.github.io/
 ├── privacy_policy.html
 ├── testnet_info.html
 │
-├── css/styles.css          # Stylesheet for main website
-├── js/script.js            # JavaScript for main website
+├── css/                    # styles.css (sub-pages), home.css (index), fonts.css
+├── fonts/                  # Self-hosted Cutive Mono
 ├── img/                    # Logos & favicons
 ├── assets/                 # Static assets (e.g. whitepaper PDF)
 │
 ├── docs/                   # Documentation source & build config
+│   ├── index.html          # Redirect: graphchain.org/docs/ → /site/docs/
 │   ├── mkdocs.yml          # MkDocs config (site_dir → ../site/docs)
 │   └── docs/               # Markdown source files
 │       ├── index.md
@@ -35,21 +36,25 @@ lybell-io.github.io/
 │       ├── resources.md
 │       └── faq.md
 │
-├── site/docs/              # ✅ ACTIVE — generated docs output (served at /docs/)
+├── site/docs/              # ✅ ACTIVE — generated docs output (served at /site/docs/)
 │
 └── docs/site/              # ⚠️ LEGACY — old build artifact, not served, safe to delete
 ```
 
 **Two sites, one repo:**
-- `graphchain.org/` → root HTML pages + css/js/img/assets
-- `graphchain.org/docs/` → MkDocs-generated output in `site/docs/`
+- `graphchain.org/` → root HTML pages + css/fonts/img/assets
+- `graphchain.org/site/docs/` → MkDocs-generated output in `site/docs/` (`/docs/` redirects there)
+
+The repo has a `.nojekyll` file, so GitHub Pages serves files as-is (no Jekyll processing).
+See `CLAUDE.md` for the no-JavaScript / no-third-party-requests rules.
 
 ---
 
 ## Setup
 
 ```bash
-pip install -r requirements.txt
+python3 -m venv venv
+./venv/bin/pip install -r requirements.txt
 ```
 
 ---

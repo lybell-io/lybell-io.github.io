@@ -1,5 +1,5 @@
 site_name: Graphchain Documentation
-site_url: https://graphchain.org/docs/    
+site_url: https://graphchain.org/site/docs/    
 docs_dir: docs                            # Source Markdown files location
 site_dir: ../site/docs                    # Build output location
 

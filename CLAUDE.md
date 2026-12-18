@@ -12,7 +12,11 @@ from the root of `main` (custom domain via `CNAME`). There is no server-side cod
 - Shared assets: `css/styles.css`, `img/` (logos, favicons), `assets/wp.pdf` (whitepaper)
 - Docs: Markdown in `docs/docs/*.md`, built by MkDocs (Material theme, config `docs/mkdocs.yml`)
   into `site/docs/`, which is committed and served at `graphchain.org/site/docs/`
-- `docs/site/` and `index.html.bak` are legacy leftovers and are not linked from anywhere
+- `docs/index.html` is a no-JS redirect so `graphchain.org/docs/` lands on `/site/docs/`
+- `.nojekyll` turns off Jekyll on GitHub Pages. Keep it: without it Jekyll renders `.md`
+  files with a theme that loads third-party JS (anchor-js from cdnjs)
+- `docs/site/`, `index.html.bak` and `testnet_info.html` are legacy leftovers, not linked from
+  anywhere (still publicly reachable; left in place deliberately)
 
 ## Security posture (direction of travel)
 

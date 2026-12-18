@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-         <loc>https://graphchain.org/docs/</loc>
+         <loc>https://graphchain.org/site/docs/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/faq/</loc>
+         <loc>https://graphchain.org/site/docs/faq/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/getting-started/</loc>
+         <loc>https://graphchain.org/site/docs/getting-started/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/governance/</loc>
+         <loc>https://graphchain.org/site/docs/governance/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/mainnet/</loc>
+         <loc>https://graphchain.org/site/docs/mainnet/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/resources/</loc>
+         <loc>https://graphchain.org/site/docs/resources/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/roadmap/</loc>
+         <loc>https://graphchain.org/site/docs/roadmap/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/testnet/</loc>
+         <loc>https://graphchain.org/site/docs/testnet/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/tokens/</loc>
+         <loc>https://graphchain.org/site/docs/tokens/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/validators/</loc>
+         <loc>https://graphchain.org/site/docs/validators/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
     <url>
-         <loc>https://graphchain.org/docs/wallets/</loc>
+         <loc>https://graphchain.org/site/docs/wallets/</loc>
          <lastmod>2026-12-18</lastmod>
     </url>
 </urlset>

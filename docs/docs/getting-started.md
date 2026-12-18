@@ -3,9 +3,9 @@
 ## What is Graphchain?
 
 **Graphchain** is a **"Layer-1" Directed Acyclic Graph (DAG)-based protocol**. It was originally introduced in an academic paper by **Xavier Boyen, Christopher Carr, and Thomas Haines**, first written and disseminated in 2016 and subsequently published in 2018. 
-This is one of the first to write about the application DAGs in blockchain technoligy. 
+This is one of the first to write about the application of DAGs in blockchain technology. 
 
-Graphchain has been under development into a working system since 2021, currently has an operational testnet and a mainet going live planned for early 2025. Since 
+Graphchain has been under development into a working system since 2021, currently has an operational testnet and a mainnet going live planned for early 2025. Since 
 
 
 ### Links to Key Resources
@@ -13,7 +13,7 @@ Graphchain has been under development into a working system since 2021, currentl
 - **The Whitepaper**: *Lybell Graphchain: A Cross-Platform Blockchain for Scale, Security, and Reliability*, [https://graphchain.org/assets/wp.pdf](https://graphchain.org/assets/wp.pdf)
 - **The 2018 Paper**:  *Graphchain: A Blockchain-Free Scalable Decentralised Ledger*, Authors: X. Boyen, C. Carr, T. Haines, *Proceedings of the 2nd ACM Workshop on Blockchains, Cryptocurrencies, and Smart Contracts (2018)*, [https://dl.acm.org/doi/10.1145/3205230.3205235](https://dl.acm.org/doi/10.1145/3205230.3205235)
 - **2016 Paper**: *Blockchain-Free Cryptocurrencies: A Rational Framework for Truly Decentralized Fast Transactions*, X. Boyen, C. Carr, T. Haines, *IACR Cryptology ePrint Archive (2016)*, [https://eprint.iacr.org/2016/871](https://eprint.iacr.org/2016/871)
-- **Popular write-up peice**: *Bitcoin unchained*, 
+- **Popular write-up piece**: *Bitcoin unchained*, 
   [https://eprints.sztaki.hu/9327/1/Bauer_42_3256036_ny.pdf#page=16](https://eprints.sztaki.hu/9327/1/Bauer_42_3256036_ny.pdf#page=16)
 
 ---
@@ -22,11 +22,11 @@ Graphchain has been under development into a working system since 2021, currentl
 
 ## DAGs? 
 
-DAGs are relatively simple to understand, and we display them visually circles (nodes) and arrows (edges). The term is taken from the matemtaical area of Graph Theory. If we think of the Bitcoin blockchai structure, it is also a DAG but with more restictions. 
+DAGs are relatively simple to understand, and we display them visually as circles (nodes) and arrows (edges). The term is taken from the mathematical area of Graph Theory. If we think of the Bitcoin blockchain structure, it is also a DAG but with more restrictions. 
 
 ## What is a DAG?
 DAG stands for Directed Acyclic Graph.
-A DAG idea is taken from the matemtaical area of Graph Theory. It consists of:
+A DAG idea is taken from the mathematical area of Graph Theory. It consists of:
 
 - **Nodes (vertices)**: Usually represented by circles or squares, representing data points, such as transactions or blocks in cryptocurrencies.
 - **Edges (arrows)**: Representing relationships between the nodes.
