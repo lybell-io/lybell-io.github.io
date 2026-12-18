@@ -10,12 +10,15 @@ theme:
   palette:
     primary: 'black'
     accent: 'pink'
+  features:
+    - content.code.copy                # copy button on code blocks (theme's own JS, no extra script)
   font: false                         # no Google Fonts; Roboto is self-hosted via extra_css
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
   - Validators: validators.md
   - Tokens: tokens.md
+  - Import GRAPHC: import-token.md
   - Testnet: testnet.md
   - Mainnet: mainnet.md
   - Governance: governance.md
@@ -26,6 +29,7 @@ nav:
 
 
 markdown_extensions:
+  - admonition
   - pymdownx.highlight
   - pymdownx.superfences              # no mermaid fence: it would load Mermaid from a CDN
 

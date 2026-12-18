@@ -1,0 +1,19 @@
+# GRAPHC ERC-20 token: the single source of truth for docs/docs/import-token.md.
+#
+# Edit here, then run ./venv/bin/python docs/tokens/build_tokens.py and rebuild the docs.
+# The build checks the address format and its EIP-55 checksum (mixed-case letters), so a
+# mistyped address fails the build instead of being published.
+#
+# Verified on-chain (eth_call on Ethereum Mainnet, 2026-12-18): name "graphchain",
+# symbol "GRAPHC", decimals 18, totalSupply 53,687,091 * 10^18.
+
+name: graphchain
+symbol: GRAPHC
+standard: ERC-20
+network: Ethereum Mainnet
+chain_id: 1
+decimals: 18
+contract_address: "0x7102aFfD05e8312793358648d938Fe588ebE23C4"
+deployment_date: 31 March 2026
+initially_minted: 53687091
+explorer_url: https://etherscan.io/token/0x7102aFfD05e8312793358648d938Fe588ebE23C4

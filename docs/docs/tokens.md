@@ -3,6 +3,9 @@
 
 The total amount of tokens created follows a schedule over the first 6 years, with a maximum of `2^{28} = 268,435,456` native Graphchain tokens created by the end of year 6.
 
+!!! info "GRAPHC on Ethereum"
+    GRAPHC is an interim ERC-20 release on Ethereum while the Graphchain network is being built. To add it to your wallet, see [Import GRAPHC](import-token.md).
+
 ## Allocation
 
 | Allocation | Percentage | Tokens |

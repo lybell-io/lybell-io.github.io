@@ -1,4 +1,5 @@
-"""Generate docs/docs/tokens.md from tokens.yml + tokens.template.md.
+"""Generate docs/docs/tokens.md (tokens.yml + tokens.template.md) and
+docs/docs/import-token.md (graphc.yml + import-token.template.md).
 
 Usage (from the repo root):
     ./venv/bin/python docs/tokens/build_tokens.py           # write docs/docs/tokens.md
@@ -205,16 +206,99 @@ def build(c):
     return HEADER + re.sub(r"\{\{(\w+)\}\}", fill, TEMPLATE.read_text())
 
 
+# --- GRAPHC ERC-20 import page -------------------------------------------------------
+
+GRAPHC_DATA = HERE / "graphc.yml"
+IMPORT_TEMPLATE = HERE / "import-token.template.md"
+IMPORT_OUTPUT = HERE.parent / "docs" / "import-token.md"
+
+_RC = [0x0000000000000001, 0x0000000000008082, 0x800000000000808A, 0x8000000080008000,
+       0x000000000000808B, 0x0000000080000001, 0x8000000080008081, 0x8000000000008009,
+       0x000000000000008A, 0x0000000000000088, 0x0000000080008009, 0x000000008000000A,
+       0x000000008000808B, 0x800000000000008B, 0x8000000000008089, 0x8000000000008003,
+       0x8000000000008002, 0x8000000000000080, 0x000000000000800A, 0x800000008000000A,
+       0x8000000080008081, 0x8000000000008080, 0x0000000080000001, 0x8000000080008008]
+_ROT = [[0, 36, 3, 41, 18], [1, 44, 10, 45, 2], [62, 6, 43, 15, 61],
+        [28, 55, 25, 21, 56], [27, 20, 39, 8, 14]]
+_M = (1 << 64) - 1
+
+
+def keccak256(data: bytes) -> bytes:
+    """Keccak-256 as used by Ethereum (not NIST SHA3-256, which pads differently)."""
+    rate = 136
+    data = bytearray(data) + b"\x01"
+    data += b"\x00" * (-len(data) % rate)
+    data[-1] |= 0x80
+    st = [[0] * 5 for _ in range(5)]
+    rot = lambda v, n: ((v << n) | (v >> (64 - n))) & _M if n else v
+    for off in range(0, len(data), rate):
+        for i in range(rate // 8):
+            st[i % 5][i // 5] ^= int.from_bytes(data[off + 8 * i: off + 8 * i + 8], "little")
+        for rc in _RC:
+            c = [st[x][0] ^ st[x][1] ^ st[x][2] ^ st[x][3] ^ st[x][4] for x in range(5)]
+            d = [c[(x - 1) % 5] ^ rot(c[(x + 1) % 5], 1) for x in range(5)]
+            st = [[st[x][y] ^ d[x] for y in range(5)] for x in range(5)]
+            b = [[0] * 5 for _ in range(5)]
+            for x in range(5):
+                for y in range(5):
+                    b[y][(2 * x + 3 * y) % 5] = rot(st[x][y], _ROT[x][y])
+            st = [[b[x][y] ^ (~b[(x + 1) % 5][y] & b[(x + 2) % 5][y]) for y in range(5)] for x in range(5)]
+            st[0][0] ^= rc
+    return b"".join(st[i % 5][i // 5].to_bytes(8, "little") for i in range(4))
+
+
+def eip55(address: str) -> str:
+    """Return the EIP-55 checksummed form of a 0x address."""
+    hex_addr = address[2:].lower()
+    h = keccak256(hex_addr.encode()).hex()
+    return "0x" + "".join(ch.upper() if int(h[i], 16) >= 8 else ch for i, ch in enumerate(hex_addr))
+
+
+def build_import_page(g):
+    errors = []
+    addr = str(g["contract_address"])
+    if not re.fullmatch(r"0x[0-9a-fA-F]{40}", addr):
+        errors.append(f"contract_address {addr!r} is not a 0x + 40 hex digit address")
+    elif addr != eip55(addr):
+        errors.append(f"contract_address {addr} fails the EIP-55 checksum (expected {eip55(addr)}): check for a typo")
+    if addr.lower() not in str(g["explorer_url"]).lower():
+        errors.append("explorer_url does not contain contract_address")
+    if not str(g["explorer_url"]).startswith("https://"):
+        errors.append("explorer_url must be https")
+    if g["chain_id"] != 1 or g["network"] != "Ethereum Mainnet":
+        errors.append("this page is written for Ethereum Mainnet, chain ID 1")
+    if not re.fullmatch(r"[A-Z0-9]+", str(g["symbol"])):
+        errors.append("symbol must be upper-case letters/digits")
+    if errors:
+        sys.exit("graphc.yml is inconsistent:\n  - " + "\n  - ".join(errors))
+    values = {k: str(v) for k, v in g.items()}
+    values["initially_minted"] = tokens(g["initially_minted"])
+
+    def fill(m):
+        key = m.group(1)
+        if key not in values:
+            sys.exit(f"import-token.template.md uses unknown placeholder {{{{{key}}}}}")
+        return values[key]
+
+    header = HEADER.replace("tokens.yml", "graphc.yml").replace("tokens.template.md", "import-token.template.md")
+    return header + re.sub(r"\{\{(\w+)\}\}", fill, IMPORT_TEMPLATE.read_text())
+
+
 def main():
-    config = yaml.safe_load(DATA.read_text())
-    page = build(config)
+    assert keccak256(b"").hex() == "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470"
+    pages = [
+        (OUTPUT, build(yaml.safe_load(DATA.read_text()))),
+        (IMPORT_OUTPUT, build_import_page(yaml.safe_load(GRAPHC_DATA.read_text()))),
+    ]
+    stale = [p for p, text in pages if not p.exists() or p.read_text() != text]
     if "--check" in sys.argv:
-        if OUTPUT.read_text() != page:
-            sys.exit(f"{OUTPUT} is out of date: run docs/tokens/build_tokens.py")
-        print(f"{OUTPUT} is up to date")
+        if stale:
+            sys.exit("out of date (run docs/tokens/build_tokens.py): " + ", ".join(str(p) for p in stale))
+        print("generated pages are up to date")
         return
-    OUTPUT.write_text(page)
-    print(f"wrote {OUTPUT}")
+    for path, text in pages:
+        path.write_text(text)
+        print(f"wrote {path}")
 
 
 if __name__ == "__main__":

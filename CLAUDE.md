@@ -47,6 +47,9 @@ Current state:
     self-hosted (`docs/docs/fonts/`, `docs/docs/stylesheets/fonts.css` via `extra_css`).
   - Mermaid is disabled (it loads its script from a CDN). Draw diagrams as static SVG in
     `docs/docs/img/` (see `dag-example.svg`) and do not re-add the mermaid custom fence.
+  - The Import GRAPHC page deliberately has no "Add to MetaMask" (EIP-747) button: it would be
+    the site's own wallet-facing script. Manual steps + the theme's copy button instead.
+    Discuss with the user before adding any wallet interaction.
   - Don't add MkDocs plugins or theme features that fetch from CDNs. After upgrading
     MkDocs/Material, rebuild and check the pages make no off-site requests.
 
@@ -69,7 +72,11 @@ Commit the regenerated `site/docs/` with the Markdown change.
 
 ## Token figures
 
-`docs/docs/tokens.md` is **generated**: never edit it by hand. The inputs live in
+`docs/docs/tokens.md` and `docs/docs/import-token.md` are **generated**: never edit them by hand.
+The GRAPHC ERC-20 details (contract address, symbol, decimals, Etherscan link) live in
+`docs/tokens/graphc.yml`; the build checks the address's EIP-55 checksum, so a typo fails the build.
+
+ The inputs live in
 `docs/tokens/tokens.yml` (supply, yearly weighting, allocations, inflation), the wording in
 `docs/tokens/tokens.template.md`, and `docs/tokens/build_tokens.py` calculates every figure:
 

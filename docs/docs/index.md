@@ -7,6 +7,7 @@ Welcome to the Graphchain documentation page. The best place to start is with th
 - [Validators](validators.md): Testnet Validators information and application.
 - [Testnet](testnet.md): Live testnet information.
 - [Tokens](tokens.md): System token information.
+- [Import GRAPHC](import-token.md): Add the GRAPHC ERC-20 token to your wallet.
 
 
 ## Available pages:
@@ -15,6 +16,7 @@ Welcome to the Graphchain documentation page. The best place to start is with th
 - [Validators](validators.md)  
 - [Testnet](testnet.md)
 - [Tokens](tokens.md)
+- [Import GRAPHC](import-token.md)
 
 
 ## Pages in development:
