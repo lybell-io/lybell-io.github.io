@@ -1,0 +1,64 @@
+# CLAUDE.md
+
+Guidance for Claude (and humans) working in this repo. Keep it short and current:
+when the structure or a decision changes, update this file in the same commit.
+
+## What this is
+
+Static website for **graphchain.org** (Lybell Graphchain Ltd), served by GitHub Pages
+from the root of `main` (custom domain via `CNAME`). There is no server-side code.
+
+- Root pages: `index.html`, `about.html`, `docs.html`, `privacy_policy.html`, `testnet_info.html`
+- Shared assets: `css/styles.css`, `img/` (logos, favicons), `assets/wp.pdf` (whitepaper)
+- Docs: Markdown in `docs/docs/*.md`, built by MkDocs (Material theme, config `docs/mkdocs.yml`)
+  into `site/docs/`, which is committed and served at `graphchain.org/site/docs/`
+- `docs/site/` and `index.html.bak` are legacy leftovers and are not linked from anywhere
+
+## Security posture (direction of travel)
+
+The goal is a **plain HTML + CSS site with no JavaScript** and as few third-party
+requests as possible. This is a crypto project, so a compromised third-party script
+(for example one that swaps wallet addresses or injects a fake form) is the main risk to
+design out.
+
+When editing:
+- Do not add `<script>` tags, inline event handlers (`onclick=` etc.), or JS-dependent features.
+  Use CSS (`:hover`, `:target`, `<details>`) for interactivity.
+- Do not add new third-party CDNs, fonts, analytics, embeds or iframes. Prefer self-hosted files.
+- External links that open a new tab should use `rel="noopener noreferrer"`.
+- Link to `https://` URLs only, never raw IP addresses.
+- Keep the privacy policy truthful: if anything new contacts a third party, the policy must say so.
+
+Current state:
+- The root pages use no JavaScript and make no third-party requests. Each one carries a
+  `Content-Security-Policy` meta tag (`default-src 'self'; script-src 'none'; ...`), so the
+  browser refuses any script, inline `<style>`, `style=` attribute, or off-site CSS, font
+  or image. Put styling in `css/`; copy the CSP tag into any new root page.
+- `index.html` is styled by `css/home.css`; the other root pages use `css/styles.css`.
+  Both load `css/fonts.css` (self-hosted Cutive Mono in `fonts/`, OFL licence alongside).
+- The docs (MkDocs Material, `site/docs/`) keep their JavaScript deliberately, for the look
+  and search. It is self-hosted from this repo and pinned by `requirements.txt`; the docs
+  make no third-party requests either:
+  - `theme.font: false` stops Material loading Google Fonts; Roboto and Roboto Mono are
+    self-hosted (`docs/docs/fonts/`, `docs/docs/stylesheets/fonts.css` via `extra_css`).
+  - Mermaid is disabled (it loads its script from a CDN). Draw diagrams as static SVG in
+    `docs/docs/img/` (see `dag-example.svg`) and do not re-add the mermaid custom fence.
+  - Don't add MkDocs plugins or theme features that fetch from CDNs. After upgrading
+    MkDocs/Material, rebuild and check the pages make no off-site requests.
+
+## Working conventions
+
+- Keep pages hand-editable: one file per page, shared look via `css/styles.css`.
+- Contact addresses currently in use: `hello@lybell.io`, `contact@lybell.io`, `support@lybell.io`.
+  Check with the user before adding another.
+- The testnet explorer is `https://testnet.graphchain.org/`.
+- Don't commit build environments (`/venv` is gitignored) or secrets.
+
+## Docs build (while MkDocs is still in use)
+
+```bash
+pip install -r requirements.txt
+cd docs && python -m mkdocs build   # writes ../site/docs
+```
+
+Commit the regenerated `site/docs/` with the Markdown change.

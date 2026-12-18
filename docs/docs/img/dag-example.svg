@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -2 450 268" width="450" height="268" role="img" aria-labelledby="t d">
+  <title id="t">Example DAG</title>
+  <desc id="d">A points to B and C; B points to D, E and F; C points to D; D, E and F point to G.</desc>
+  <!-- Static replacement for the former Mermaid diagram (no CDN script needed). Colours match the docs theme. -->
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#36464e"/>
+    </marker>
+  </defs>
+  <g stroke="#36464e" stroke-width="1" fill="none" marker-end="url(#arrow)">
+    <path d="M78,79.0 C102.0,79.0 102.0,131.0 126,131.0"/>  <!-- A -> B -->
+    <path d="M78,79.0 C102.0,79.0 102.0,27.0 126,27.0"/>  <!-- A -> C -->
+    <path d="M198,131.0 C222.0,131.0 222.0,27.0 246,27.0"/>  <!-- B -> D -->
+    <path d="M198,131.0 C222.0,131.0 222.0,131.0 246,131.0"/>  <!-- B -> E -->
+    <path d="M198,131.0 C222.0,131.0 222.0,235.0 246,235.0"/>  <!-- B -> F -->
+    <path d="M198,27.0 C222.0,27.0 222.0,27.0 246,27.0"/>  <!-- C -> D -->
+    <path d="M318,27.0 C342.0,27.0 342.0,173.0 366,173.0"/>  <!-- D -> G -->
+    <path d="M318,131.0 C342.0,131.0 342.0,173.0 366,173.0"/>  <!-- E -> G -->
+    <path d="M318,235.0 C342.0,235.0 342.0,173.0 366,173.0"/>  <!-- F -> G -->
+  </g>
+  <g fill="#fee5ee" stroke="#f972a1" stroke-width="1.5">
+    <rect x="8" y="52" width="70" height="54"/>
+    <rect x="128" y="0" width="70" height="54"/>
+    <rect x="128" y="104" width="70" height="54"/>
+    <rect x="248" y="0" width="70" height="54"/>
+    <rect x="248" y="104" width="70" height="54"/>
+    <rect x="248" y="208" width="70" height="54"/>
+    <rect x="368" y="146" width="70" height="54"/>
+  </g>
+  <g font-family="Roboto, Helvetica, Arial, sans-serif" font-size="16" fill="#36464e" text-anchor="middle" dominant-baseline="central">
+    <text x="43.0" y="79.0">A</text>
+    <text x="163.0" y="27.0">C</text>
+    <text x="163.0" y="131.0">B</text>
+    <text x="283.0" y="27.0">D</text>
+    <text x="283.0" y="131.0">E</text>
+    <text x="283.0" y="235.0">F</text>
+    <text x="403.0" y="173.0">G</text>
+  </g>
+</svg>

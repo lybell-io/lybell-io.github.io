@@ -10,9 +10,7 @@ theme:
   palette:
     primary: 'black'
     accent: 'pink'
-  font:
-    text: 'Roboto'
-    code: 'Roboto Mono'
+  font: false                         # no Google Fonts; Roboto is self-hosted via extra_css
 nav:
   - Home: index.md
   - Getting Started: getting-started.md
@@ -29,11 +27,10 @@ nav:
 
 markdown_extensions:
   - pymdownx.highlight
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.superfences              # no mermaid fence: it would load Mermaid from a CDN
+
+extra_css:
+  - stylesheets/fonts.css
 
 plugins:
   - search

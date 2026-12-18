@@ -40,13 +40,9 @@
     
     
       
-        
-        
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
-        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
-      
     
+    
+      <link rel="stylesheet" href="../stylesheets/fonts.css">
     
     <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
@@ -704,7 +700,7 @@ A DAG idea is taken from the matemtaical area of Graph Theory. It consists of:</
 <hr />
 <h3 id="a-graph-example">A Graph Example</h3>
 <p>Below is a DAG-like diagram
-<code>DAG graph directions;
+<div class="highlight"><pre><span></span><code>  DAG graph directions;
   A   --&gt;   B;
   A   --&gt;   C;
   B   --&gt;   D;
@@ -713,17 +709,9 @@ A DAG idea is taken from the matemtaical area of Graph Theory. It consists of:</
   C   --&gt;   D;
   D   --&gt;   G;
   E   --&gt;   G;
-  F   --&gt;   G;</code>
-<pre class="mermaid"><code>graph LR
-  A[A]   --&gt;   B[B];
-  A[A]   --&gt;   C[C];
-  B[B]   --&gt;   D[D];
-  B[B]   --&gt;   E[E];
-  B[B]   --&gt;   F[F];
-  C[C]   --&gt;   D[D];
-  D[D]   --&gt;   G[G];
-  E[E]   --&gt;   G[G];
-  F[F]   --&gt;   G[G];</code></pre></p>
+  F   --&gt;   G;
+</code></pre></div>
+<img alt="Example DAG: A points to B and C; B points to D, E and F; C points to D; D, E and F point to G" src="../img/dag-example.svg" /></p>
 <p>A traditional blockchain (like Bitcoin) can be thought of as a restrictive DAG, where blocks form a single linear chain.
 Graphchain expands on this by allowing a more generalized DAG structure, enabling multiple parallel paths and reducing bottlenecks.</p>
 <h2 id="why-use-dags">Why use DAGs?</h2>

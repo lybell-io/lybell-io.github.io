@@ -54,18 +54,7 @@ Below is a DAG-like diagram
   E   -->   G;
   F   -->   G;
 ```
-``` mermaid
-graph LR
-  A[A]   -->   B[B];
-  A[A]   -->   C[C];
-  B[B]   -->   D[D];
-  B[B]   -->   E[E];
-  B[B]   -->   F[F];
-  C[C]   -->   D[D];
-  D[D]   -->   G[G];
-  E[E]   -->   G[G];
-  F[F]   -->   G[G];
-```
+![Example DAG: A points to B and C; B points to D, E and F; C points to D; D, E and F point to G](img/dag-example.svg)
 
 A traditional blockchain (like Bitcoin) can be thought of as a restrictive DAG, where blocks form a single linear chain.
 Graphchain expands on this by allowing a more generalized DAG structure, enabling multiple parallel paths and reducing bottlenecks.

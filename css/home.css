@@ -1,0 +1,137 @@
+/* Stylesheet for index.html. Plain CSS replacement for the former Tailwind CDN build;
+   values mirror the Tailwind utilities the page used so the look is unchanged. */
+
+:root {
+    --gray-50: #f9fafb;
+    --gray-100: #f3f4f6;
+    --gray-200: #e5e7eb;
+    --gray-700: #374151;
+    --gray-800: #1f2937;
+    --orange-400: #fb923c;
+    --orange-500: #f97316;
+    --orange-700: #c2410c;
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+/* Minimal reset (equivalent to the parts of Tailwind's preflight the page relied on) */
+*, *::before, *::after { box-sizing: border-box; }
+h1, h2, h3, h4, p, ul { margin: 0; }
+h1, h2, h3, h4 { font-size: inherit; }
+ul { list-style: none; padding: 0; }
+a { color: inherit; text-decoration: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+
+body {
+    margin: 0;
+    font-family: 'Cutive Mono', monospace;
+    line-height: 1.5;
+    background: var(--gray-100);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.page {
+    background: #fff;
+    box-shadow: var(--shadow-lg);
+    border-radius: 0.5rem;
+    max-width: 56rem;
+    width: 100%;
+    margin: 0 1rem;
+}
+
+.container { width: 100%; padding: 0 1rem; }
+
+/* Header and navigation */
+.site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+    color: #1f2937;
+    font-weight: bold;
+}
+.site-nav .logo img { height: 5rem; width: auto; }
+.nav-links { display: flex; flex-direction: column; }
+.nav-links a { display: block; transition: color 0.5s; }
+.nav-links a:hover { color: var(--orange-500); text-decoration: underline; }
+
+/* Hero */
+.hero { background: var(--gray-800); color: #fff; padding: 3rem 0; }
+.hero-inner { text-align: center; max-width: 36rem; margin: 0 auto; padding: 0 1rem; }
+.hero h1 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--orange-400);
+}
+.hero h2 { font-size: 1.125rem; line-height: 1.25; font-weight: bold; margin-bottom: 1rem; }
+.hero p { margin-bottom: 2rem; }
+.hero .lead { color: var(--gray-200); }
+
+/* Content sections */
+.section { padding: 2rem 0; background: var(--gray-50); }
+.section h2 {
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: bold;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.section p { font-size: 1.125rem; line-height: 1.75rem; margin-bottom: 0.5rem; }
+.section p:last-child { margin-bottom: 0; }
+.section p.spaced { margin-bottom: 1rem; }
+#features h2:hover { color: var(--orange-500); }
+
+.text-link { color: var(--orange-500); text-decoration: underline; transition: color 0.5s; }
+.text-link:hover { color: var(--orange-700); }
+
+/* Feature cards */
+.feature-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.feature {
+    background: #fff;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--shadow-md);
+}
+.feature:hover { background: var(--gray-50); }
+.feature h3 { font-size: 1.125rem; line-height: 1.75rem; font-weight: bold; margin-bottom: 0.5rem; }
+.feature:hover h3 { color: var(--orange-500); }
+.feature p { font-size: 1rem; line-height: 1.25; margin: 0; }
+
+/* Footer */
+.site-footer {
+    background: var(--gray-800);
+    color: #fff;
+    padding: 2rem 0;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+}
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 2rem; }
+.site-footer h4 { font-weight: bold; margin-bottom: 1rem; }
+.site-footer li + li { margin-top: 0.5rem; }
+.site-footer a { transition: color 0.3s; }
+.site-footer a:hover { color: var(--orange-500); }
+.footer-bottom {
+    margin-top: 2rem;
+    text-align: center;
+    border-top: 1px solid var(--gray-700);
+    padding-top: 1rem;
+}
+
+@media (min-width: 768px) {
+    .nav-links { flex-direction: row; gap: 0.5rem; }
+    .hero h1 { font-size: 1.875rem; line-height: 2.25rem; }
+    .hero h2 { font-size: 1.25rem; line-height: 1.75rem; }
+    .hero p { font-size: 1.125rem; line-height: 1.75rem; }
+    .feature-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 1024px) {
+    .feature-grid { grid-template-columns: repeat(3, 1fr); }
+}
