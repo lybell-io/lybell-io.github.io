@@ -45,6 +45,9 @@ An additional 7% of the total supply (`18,790,482` tokens) is allocated on an on
 
 After the first 6 years, the system is designed to implement an annual inflation schedule, through the validation effort, of `3%`. The additional tokens are calculated as `TOTAL_TOKENS * 0.03` at each anniversary, rounded to whole tokens. These tokens are distributed and minable over the year. *NOTE: 6 years is a long time to project into the future, and the inflation rate is subject to confirmation at the time of implementation.*
 
+!!! note "Supersedes the whitepaper"
+    This inflation schedule supersedes section II.5 (*Inflationary measures*) of the [whitepaper](https://graphchain.org/assets/wp.pdf) (v0.8, January 2024).
+
 ### Why Inflationary?
 
 Many popular blockchain systems are inflationary as more tokens are produced at each validation effort.

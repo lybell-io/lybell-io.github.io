@@ -30,6 +30,9 @@ An additional {{network_percent}}% of the total supply (`{{network_tokens}}` tok
 
 After the first {{schedule_years}} years, the system is designed to implement an annual inflation schedule, through the validation effort, of `{{inflation_percent}}%`. The additional tokens are calculated as `TOTAL_TOKENS * {{inflation_rate}}` at each anniversary, rounded to whole tokens. These tokens are distributed and minable over the year. *NOTE: {{schedule_years}} years is a long time to project into the future, and the inflation rate is subject to confirmation at the time of implementation.*
 
+!!! note "Supersedes the whitepaper"
+    This inflation schedule supersedes section II.5 (*Inflationary measures*) of the [whitepaper](https://graphchain.org/assets/wp.pdf) (v0.8, January 2024).
+
 ### Why Inflationary?
 
 Many popular blockchain systems are inflationary as more tokens are produced at each validation effort.
