@@ -3,12 +3,12 @@
 
 **GRAPHC** is Graphchain's ERC-20 token on Ethereum Mainnet.
 
-Graphchain is building its own blockchain network, with mainnet planned for 2027. GRAPHC is an interim release on Ethereum in the meantime; it is not the native token of the Graphchain network. See [Tokens](tokens.md) for the Graphchain network's token model.
+Graphchain is building its own blockchain (graphchain) network, with mainnet planned for 2027. GRAPHC is an interim release on Ethereum for the development time. It will be 1:1 with the native token, but it is not the native token of the Graphchain network. See [Tokens](tokens.md) for the Graphchain network's token model.
 
 !!! warning "Use only the official contract address"
     The only official GRAPHC contract is the one on this page. Other tokens can use the same name or symbol. Always check the contract address before you import, buy or receive GRAPHC.
 
-    Graphchain will **never** ask for your seed phrase (recovery phrase) or private keys, and will never message you first. Importing a token only adds it to your wallet's display: it costs no gas and does not need you to approve, sign or send anything.
+    Graphchain will **never** ask for your seed phrase (recovery phrase) or private keys, and will never message you first. Importing a token only adds it to your wallet's display: it costs no gas and does not need you to approve, sign or send a transaction.
 
 ## Token details
 

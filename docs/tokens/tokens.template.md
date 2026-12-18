@@ -3,7 +3,7 @@
 The total amount of tokens created follows a schedule over the first {{schedule_years}} years, with a maximum of `2^{{{total_supply_exponent}}} = {{total_supply}}` native Graphchain tokens created by the end of year {{schedule_years}}.
 
 !!! info "GRAPHC on Ethereum"
-    GRAPHC is an interim ERC-20 release on Ethereum while the Graphchain network is being built. To add it to your wallet, see [Import GRAPHC](import-token.md).
+    GRAPHC is an interim ERC-20 release on Ethereum while the Graphchain network is being built. It will be 1:1 with the native token, but it is not the native token itself. To add it to your wallet, see [Import GRAPHC](import-token.md).
 
 ## Allocation
 
