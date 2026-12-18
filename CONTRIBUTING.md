@@ -70,6 +70,10 @@ python -m mkdocs build
 
 Output goes to `site/docs/` (configured via `site_dir: ../site/docs` in `docs/mkdocs.yml`).
 
+The tokens page (`docs/docs/tokens.md`) is generated from `docs/tokens/tokens.yml`; edit that
+(or `docs/tokens/tokens.template.md` for wording) and run
+`./venv/bin/python docs/tokens/build_tokens.py` before building.
+
 To preview locally with live reload:
 
 ```bash

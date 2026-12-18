@@ -5,7 +5,7 @@
 **Graphchain** is a **"Layer-1" Directed Acyclic Graph (DAG)-based protocol**. It was originally introduced in an academic paper by **Xavier Boyen, Christopher Carr, and Thomas Haines**, first written and disseminated in 2016 and subsequently published in 2018. 
 This is one of the first to write about the application of DAGs in blockchain technology. 
 
-Graphchain has been under development into a working system since 2021, currently has an operational testnet and a mainnet going live planned for early 2025. Since 
+Graphchain has been under development as a working system since 2021. It currently has an operational testnet, and mainnet is planned to go live in 2027.
 
 
 ### Links to Key Resources

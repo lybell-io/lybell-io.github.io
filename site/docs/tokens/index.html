@@ -615,18 +615,20 @@
 
   <h1>Tokens</h1>
 
+<!-- GENERATED FILE: do not edit. Change docs/tokens/tokens.yml or docs/tokens/tokens.template.md, then run docs/tokens/build_tokens.py -->
+
 <p>The total amount of tokens created follows a linear schedule over the first 6 years, with a maximum of <code>2^{38} = 274,877,906,944</code> tokens created by the end of year 6. There is slightly more weighting to the early years validation effort, with:</p>
 <ul>
-<li>10% extra in Year-1  <code>= 50,394,282,939.73</code>                </li>
+<li>10% extra in Year-1 <code>= 50,394,282,939.73</code></li>
 <li>5% extra in Year-2 <code>= 48,103,633,715.20</code></li>
 <li>0% in Year-3 <code>= 45,812,984,490.67</code></li>
 <li>0% in Year-4 <code>= 45,812,984,490.67</code></li>
 <li>-5% in Year-5 <code>= 43,522,335,266.13</code></li>
 <li>-10% in Year-6 <code>= 41,231,686,041.60</code></li>
 </ul>
-<p>After the first 6 years, the system is designed to implement an annual inflation schedule, through the validation effort, of <code>3%</code>. The additional tokens are calculated as <code>TOTAL_TOKENS * 0.03</code> at each anniversary. These tokens are distributed and minable over the year. <em>NOTE: 6 years is a long time to project into the future, and it may be that the inflationary schedule is slightly different at the time of implementation.</em> </p>
+<p>After the first 6 years, the system is designed to implement an annual inflation schedule, through the validation effort, of <code>3%</code>. The additional tokens are calculated as <code>TOTAL_TOKENS * 0.03</code> at each anniversary. These tokens are distributed and minable over the year. <em>NOTE: 6 years is a long time to project into the future, and it may be that the inflationary schedule is slightly different at the time of implementation.</em></p>
 <h2 id="why-inflationary">Why Inflationary?</h2>
-<p>Many popular blockchain systems are inflationary as more tokens are produced at each validation effort. 
+<p>Many popular blockchain systems are inflationary as more tokens are produced at each validation effort.
 A low, fixed inflation schedule incentivizes validators to remain active and encourages the continued use of the system. It also provides an incentive to later adopters. Keeping the inflation schedule low strikes a fair balance between those that participated in the early system and new adopters.</p>
 <p>The table below outlines the total tokens created and distributed at each year after the initial 6-year issuance period. The annual, monthly, and fortnightly breakdowns illustrate how tokens are added over time under the 3% inflation schedule.</p>
 <table>

@@ -66,3 +66,19 @@ cd docs && python -m mkdocs build   # writes ../site/docs
 ```
 
 Commit the regenerated `site/docs/` with the Markdown change.
+
+## Token figures
+
+`docs/docs/tokens.md` is **generated**: never edit it by hand. The inputs live in
+`docs/tokens/tokens.yml` (supply, yearly weighting, allocations, inflation), the wording in
+`docs/tokens/tokens.template.md`, and `docs/tokens/build_tokens.py` calculates every figure:
+
+```bash
+./venv/bin/python docs/tokens/build_tokens.py          # regenerate tokens.md
+./venv/bin/python docs/tokens/build_tokens.py --check  # verify it is up to date
+```
+
+Then rebuild the docs as above. The script refuses inconsistent inputs (weightings not
+summing to 0, allocations not summing to 100%, and so on). Two known open questions are
+recorded as settings at the bottom of `tokens.yml` (`weighting_list_basis`,
+`periods_per_year_fortnight`); the token figures are due to be revisited.

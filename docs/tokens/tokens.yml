@@ -1,0 +1,44 @@
+# Graphchain token model: the single source of truth for docs/docs/tokens.md.
+#
+# Edit the numbers here, then regenerate the page:
+#     ./venv/bin/python docs/tokens/build_tokens.py
+# and rebuild the docs (cd docs && ../venv/bin/python -m mkdocs build).
+#
+# Every figure on the tokens page is calculated from these inputs, so the page's
+# lists and tables can't drift out of step with each other. Percentages are
+# percent (10 means 10%). Figures are shown rounded to 2 decimal places.
+
+total_supply_exponent: 38          # total supply = 2^38 = 274,877,906,944
+
+# Issuance schedule: a linear schedule over this many years, with a +/- weighting
+# per year (must sum to 0 so the schedule still totals 100%).
+schedule_years: 6
+year_weighting_percent: [10, 5, 0, 0, -5, -10]
+
+# Allocation of the total supply (must sum to 100).
+allocation_percent:
+  validators: 83                   # created through the validation effort over the schedule
+  development: 10                  # released at launch (year 1)
+  network: 7                       # Graphchain Network tokens, released per year below
+
+development_split_percent:         # how the development allocation is described (of total supply)
+  initial_investors: 6.5
+  initial_developers: 3.5
+
+network_release_percent: [2, 3, 2] # % of total supply released in years 1, 2, 3 (sums to `network`)
+
+# After the schedule: annual inflation, compounding on the total at each anniversary.
+inflation_percent: 3
+inflation_table_years: 6           # how many post-schedule years to tabulate (years 7..12)
+
+# --- Open questions, kept as settings so the current page is reproduced exactly ---
+#
+# 1. The "weighting per year" bullet list on the page is calculated from the WHOLE supply
+#    (2^38 / 6 x weighting), but the "Token Allocation Over Six Years" table calculates the
+#    validator-creatable tokens from the 83% validator share. The two give different Year-1
+#    figures (50.39bn vs 41.83bn). Set to `validators` to make the list match the table.
+weighting_list_basis: total_supply   # total_supply | validators
+#
+# 2. The inflation table's "Pr. Fortnight" row divides a year into 24 periods (half-months).
+#    A calendar year has 26 fortnights. Set to 26 for true fortnights.
+periods_per_year_fortnight: 24
